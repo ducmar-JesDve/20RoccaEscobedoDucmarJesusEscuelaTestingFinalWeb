@@ -1,0 +1,17 @@
+# Maven
+target/
+*.log
+build/
+
+# IntelliJ IDEA / Android Studio
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.project
+.classpath
+.settings/
+
+# Serenety
+site/
