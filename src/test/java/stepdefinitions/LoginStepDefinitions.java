@@ -1,6 +1,7 @@
 package stepdefinitions;
 
 
+import io.cucumber.java.PendingException;
 import io.cucumber.java.es.Cuando;
 import io.cucumber.java.es.Dado;
 import io.cucumber.java.es.Entonces;
@@ -18,14 +19,32 @@ public class LoginStepDefinitions {
         loginSteps.abrirPaginaSauceDemo();
     }
 
-    @Cuando("escribo el usuario {string}")
-    public void ingresarUsuario(String usuario) {
-        loginSteps.ingresarUsuario(usuario);
+    @Cuando("ingreso el usuario {string} desde configuracion")
+    public void ingresoUsuarioDesdeConfig(String tipoUsuario) {
+        if(tipoUsuario == null || tipoUsuario.isEmpty()) {
+            loginSteps.ingresarUsuario("");   // mandar vacío
+        } else {
+            loginSteps.ingresarUsuarioDesdeConfig(tipoUsuario);
+        }
     }
 
+    @Y("ingreso la contraseña desde configuracion")
+    public void ingresoPasswordConfig() {
+        loginSteps.ingresarPasswordDesdeConfig();
+    }
     @Y("escribo la contraseña {string}")
-    public void ingresarPassword(String password) {
-        loginSteps.ingresarPassword(password);
+    public void ingresarPassword(String tipoPassword) {
+
+        if(tipoPassword == null || tipoPassword.isEmpty()) {
+            loginSteps.ingresarPassword("");
+        } else {
+            loginSteps.ingresarPasswordDesdeConfig(tipoPassword);
+        }
+    }
+
+    @Y("ingreso la contraseña incorrecta desde configuracion")
+    public void ingresoWrongPasswordConfig() {
+        loginSteps.ingresarWrongPasswordDesdeConfig();
     }
 
     @Y("hago clic en el boton login")
@@ -33,7 +52,7 @@ public class LoginStepDefinitions {
         loginSteps.hacerClickLogin();
     }
 
-    @Y("presiono Enter")
+    @Y("presiono la tecla Enter")
     public void presionarEnter() {
         loginSteps.presionarEnter();
     }
@@ -43,13 +62,22 @@ public class LoginStepDefinitions {
         loginSteps.validarPaginaInventario();
     }
 
+    @Entonces("visualizo el mensaje de error {string}")
+    public void visualizoElMensajeDeError(String mensaje) {
+        loginSteps.validarMensajeError(mensaje);
+    }
+    @Entonces("visualizo el mensaje de error")
+    public void validarMensajeError() {
+        loginSteps.validarMensajeError();
+    }
+
     @Y("visualizo el logo Swag Labs")
     public void validarLogo() {
         loginSteps.validarLogoVisible();
     }
-
     @Y("visualizo el boton Open Menu")
     public void validarBotonMenu() {
         loginSteps.validarBotonMenuVisible();
     }
+
 }

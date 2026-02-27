@@ -1,8 +1,11 @@
 package steps;
 
 import net.serenitybdd.annotations.Step;
+import org.junit.Assert;
 import page.InventoryPage;
 import page.LoginPage;
+
+
 
 public class LoginSteps {
     LoginPage loginPage;
@@ -14,13 +17,27 @@ public class LoginSteps {
     }
 
     @Step
-    public void ingresarUsuario(String usuario) {
+    public void ingresarUsuarioDesdeConfig(String tipoUsuario) {
+        String usuario = loginPage.obtenerUsuario(tipoUsuario);
         loginPage.ingresarUsuario(usuario);
     }
 
     @Step
-    public void ingresarPassword(String password) {
-        loginPage.ingresarPassword(password);
+    public void ingresarPasswordDesdeConfig() {
+        loginPage.ingresarPassword(loginPage.obtenerPassword());
+    }
+    @Step
+    public void ingresarUsuario(String usuario) {
+        loginPage.ingresarUsuario(usuario);
+    }
+    @Step
+    public void ingresarPassword(String usuario) {
+        loginPage.ingresarPassword(usuario);
+    }
+
+    @Step
+    public void ingresarWrongPasswordDesdeConfig() {
+        loginPage.ingresarPassword(loginPage.obtenerWrongPassword());
     }
 
     @Step
@@ -46,5 +63,21 @@ public class LoginSteps {
     @Step
     public void validarBotonMenuVisible() {
         assert inventoryPage.botonMenuVisible();
+    }
+
+    @Step
+    public void validarMensajeError() {
+        assert loginPage.mensajeErrorVisible();
+    }
+
+    @Step
+    public void validarMensajeError(String mensajeEsperado){
+        String mensajeActual = loginPage.obtenerMensajeError();
+        Assert.assertEquals(mensajeEsperado, mensajeActual);
+    }
+    @Step
+    public void ingresarPasswordDesdeConfig(String tipoPassword) {
+        String password = loginPage.obtenerPassword(tipoPassword);
+        loginPage.ingresarPassword(password);
     }
 }
