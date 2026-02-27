@@ -1,6 +1,6 @@
-Proyecto de Pruebas Automatizadas con Serenety
+Proyecto de Pruebas Automatizadas Web con Serenity
 
-Este proyecto contiene un conjunto de pruebas automatizadas para la API [PetStore](https://petstore.swagger.io/#/), desarrolladas utilizando el framework Karate. Las pruebas cubren varios endpoints, incluyendo la creación, obtención, actualización y eliminación correspondientes a los modulos de usuarios y pedidos.
+Este proyecto contiene un conjunto de pruebas automatizadas la Pagina [SauceDemo](https://www.saucedemo.com/), desarrolladas utilizando el framework Serenity. Las pruebas cubren varios modulos, incluyendo el login, Inventario y compras.
 
 ## 1. Prerrequisitos
 
@@ -15,39 +15,29 @@ Antes de ejecutar las pruebas, asegúrate de tener instalado y configurado lo si
 
 
 ## 2. Features desarrollados
-*   **Store:** Automatizar pruebas para el módulo de Pedidos en Pet Store.
-    * `POST` /store/order: Realizar un pedido.
-    * `GET` /store/inventory: Mostrar el inventario de mascotas por estado.
-    * `GET` /store/order/{orderId}: Buscar un pedido por su id.
-    * `DELETE` /store/order/{orderId}: Eliminar un pedido por su id.
+*   **Login:** Automatizar pruebas para el módulo de Login en SauceDemo.
 
-*   **User:** Automatizar pruebas para el módulo de Usuarios en Pet Store.
-    * `POST` /user: Crear un usuario en Pet Store.
-    * `POST` /user/createWithList: Crear usuarios desde una lista de usuarios en Pet Store.
-    * `POST` /user/createWithArray: Crear usuarios desde un array de usuarios en Pet Store.
-    * `GET` /user/{username}: Mostar un usuario por username.
-    * `PUT` /user/{username}: Actualizar un usuario por username.
-    * `DELETE` /user/{username}: Eliminar un usuario por username.
-    * `GET` /user/login: Login de un usuario al sistema.
-    * `GET` /user/logout: Logout de un usuario del sistema.
+*   **Inventory:** Automatizar pruebas para el módulo de Inventario en SauceDemo.
+    
+*   **Checkout:** Automatizar pruebas para el módulo de Compra en SauceDemo.
 
 ## 3. Ejecución de las Pruebas
 
-Todas las pruebas se ejecutan desde la línea de comandos, ubicándote en la raíz del proyecto. El proyecto permite ejecutar las pruebas según el Feature (Store o User), ID de prueba específico o por tipo de flujo (Happy Path o Unhappy Path).
+Todas las pruebas se ejecutan desde la línea de comandos, ubicándote en la raíz del proyecto. El proyecto permite ejecutar las pruebas según el Feature (Login, Inventory y Checkout), ID de prueba específico o por tipo de flujo (Happy Path o Unhappy Path).
 
-## Feature Store
+## Feature Loign
 
-Para ejecutar el conjunto completo de pruebas del feature Store, utiliza el siguiente comando. Ejecutar regresión completa en el entorno (`cert`).
+Para ejecutar el conjunto completo de pruebas del feature Login, utiliza el siguiente comando. Ejecutar regresión completa en el entorno (`dev`).
 
 ```bash
-mvn clean test -Dtest=StoresRunner -Dkarate.options="--tags @regresion" -Dkarate.env=cert
+mvn clean verify -Dcucumber.filter.tags="@Login" -Dit.test=LoginTest -Denvironment=dev
 ```
 ### Ejecutar por test específico
 
-Para ejecutar un test específico del feature Store, utiliza el siguiente comando, indicando el test que se desea ejecutar en -Dkarate.options="--tags @".
+Para ejecutar un test específico del feature Login, utiliza el siguiente comando, indicando el test que se desea ejecutar en -Dcucumber.filter.tags="@".
 
 ```bash
-mvn clean test -Dtest=StoresRunner -Dkarate.options="--tags @TEST-1"
+mvn clean verify -Dit.test=LoginTest -Denvironment=dev -Dcucumber.filter.tags="@TEST-1"
 ```
 
 ### Ejecutar por tipo de flujo
@@ -56,25 +46,25 @@ Para ejecutar por tipo de flujo, utiliza los siguientes comandos, dependiendo de
 
 ```bash
 # Happy Paths
-mvn clean test -Dtest=StoresRunner -Dkarate.options="--tags @happypath" -Dkarate.env=cert
+mvn clean verify -Dit.test=LoginTest -Denvironment=dev -Dcucumber.filter.tags="@HappyPath"
 
 # Unhappy Paths
-mvn clean test -Dtest=StoresRunner -Dkarate.options="--tags @unhappypath" -Dkarate.env=cert
+mvn clean verify -Dit.test=LoginTest -Denvironment=dev -Dcucumber.filter.tags="@UnhappyPath"
 ```
 
-## Feature User
+## Feature Inventory
 
-Para ejecutar el conjunto completo de pruebas del feature User, utiliza el siguiente comando. Ejecutar regresión completa en el entorno (`cert`).
+Para ejecutar el conjunto completo de pruebas del feature Inventory, utiliza el siguiente comando. Ejecutar regresión completa en el entorno (`dev`).
 
 ```bash
-mvn clean test -Dtest=UsersRunner -Dkarate.options="--tags @regresion" -Dkarate.env=cert
+mvn clean verify -Dcucumber.filter.tags="@Inventory" -Dit.test=InventoryTest -Denvironment=dev
 ```
 ### Ejecutar por test específico
 
-Para ejecutar un test específico del feature User, utiliza el siguiente comando, indicando el test que se desea ejecutar en -Dkarate.options="--tags @".
+Para ejecutar un test específico del feature Inventory, utiliza el siguiente comando, indicando el test que se desea ejecutar en -Dcucumber.filter.tags="@".
 
 ```bash
-mvn clean test -Dtest=UsersRunner -Dkarate.options="--tags @TEST-1"
+mvn clean verify -Dit.test=InventoryTest -Denvironment=dev -Dcucumber.filter.tags="@TEST-1"
 ```
 
 ### Ejecutar por tipo de flujo
@@ -83,26 +73,45 @@ Para ejecutar por tipo de flujo, utiliza los siguientes comandos, dependiendo de
 
 ```bash
 # Happy Paths
-mvn clean test -Dtest=UsersRunner -Dkarate.options="--tags @happypath" -Dkarate.env=cert
+mvn clean verify -Dit.test=InventoryTest -Denvironment=dev -Dcucumber.filter.tags="@HappyPath"
 
 # Unhappy Paths
-mvn clean test -Dtest=UsersRunner -Dkarate.options="--tags @unhappypath" -Dkarate.env=cert
+mvn clean verify -Dit.test=InventoryTest -Denvironment=dev -Dcucumber.filter.tags="@UnhappyPath"
 ```
-## 4. Defectos Detectados en la API
 
-Durante la ejecución de los escenarios negativos (**Unhappy Path**), se detectaron comportamientos que no cumplen con buenas prácticas REST ni validaciones estándar. Por lo cual el reporte de Karate indica fallos de los test.
 
-> ⚠ **Importante:**  
-> Estos fallos corresponden a comportamientos de la API pública de [Swagger Petstore](https://petstore.swagger.io/), no a errores en las pruebas automatizadas.
+## Feature Checkout
 
----
+Para ejecutar el conjunto completo de pruebas del feature Checkout, utiliza el siguiente comando. Ejecutar regresión completa en el entorno (`dev`).
 
-### Gestión de defectos mediante etiquetas
-
-Los escenarios donde se detectaron defectos fueron etiquetados explícitamente con identificadores de bug, por ejemplo:
-
-```gherkin
-@TEST-15 @unhappypath @BUG-STORE-004
-Scenario: Crear pedido con quantity negativa debería devolver 400 - ERROR - Defecto API
+```bash
+mvn clean verify -Dcucumber.filter.tags="@Checkout" -Dit.test=CheckoutTest -Denvironment=dev
 ```
-> "Los escenarios fallidos evidencian defectos reales de la API y forman parte del análisis de calidad del sistema."
+### Ejecutar por test específico
+
+Para ejecutar un test específico del feature Inventory, utiliza el siguiente comando, indicando el test que se desea ejecutar en -Dcucumber.filter.tags="@".
+
+```bash
+mvn clean verify -Dit.test=CheckoutTest -Denvironment=dev -Dcucumber.filter.tags="@TEST-1"
+```
+
+### Ejecutar por tipo de flujo
+
+Para ejecutar por tipo de flujo, utiliza los siguientes comandos, dependiendo del tipo de flujo deseado.
+
+```bash
+# Happy Paths
+mvn clean verify -Dit.test=CheckoutTest -Denvironment=dev -Dcucumber.filter.tags="@HappyPath"
+
+# Unhappy Paths
+mvn clean verify -Dit.test=CheckoutTest -Denvironment=dev -Dcucumber.filter.tags="@UnhappyPath"
+```
+## 4. Visualización de Reportes en SERENITY REPORTS
+
+Al ejecutar el siguiente comando, las pruebas se correrán y, al finalizar, se abrirá automáticamente el reporte interactivo generado localmente por Serenity BDD:
+
+```bash
+# 
+mvn clean verify -Dit.test=LoginTest -Denvironment=dev -Dtags="@TEST-1" && start target/site/serenity/index.html
+
+```
